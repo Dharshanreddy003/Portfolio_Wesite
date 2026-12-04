@@ -190,11 +190,21 @@
         <div class="section-head">
           <span class="section-tag">03 / Projects</span>
           <h2>Selected Engineering Work</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="flagship" type="button">Flagship</button>
+            <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack</button>
+            <button class="filter-btn" data-filter="ai-java" type="button">AI &amp; Java</button>
+          </div>
         </div>
 
         <div class="projects-grid">
           <!-- Jishnu Infotech Support Portal -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="flagship fullstack">
+            <div class="project-banner banner-blue">
+              <i class="fas fa-headset"></i>
+              <span>Enterprise SLA Desk</span>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-cat">Flagship &middot; Enterprise SaaS</span>
@@ -216,7 +226,11 @@
           </article>
 
           <!-- Bizearch.in / Neighborly Marketplace -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="flagship fullstack">
+            <div class="project-banner banner-emerald">
+              <i class="fas fa-store"></i>
+              <span>Hyperlocal Commerce</span>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-cat">Flagship &middot; Marketplace</span>
@@ -238,7 +252,11 @@
           </article>
 
           <!-- Astrojit Matrimony -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="flagship fullstack">
+            <div class="project-banner banner-violet">
+              <i class="fas fa-star-and-crescent"></i>
+              <span>WebRTC &amp; 8 Languages</span>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-cat">Flagship &middot; Full-Stack</span>
@@ -255,7 +273,11 @@
           </article>
 
           <!-- TruthLensAI -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="ai-java">
+            <div class="project-banner banner-amber">
+              <i class="fas fa-magnifying-glass-chart"></i>
+              <span>AI Credibility Engine</span>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-cat">AI &amp; Cloud</span>
@@ -272,7 +294,7 @@
           </article>
 
           <!-- Inventory Management -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="fullstack">
             <div class="project-thumb">
               <img src="images/Inventory.png" alt="Inventory Management System" loading="lazy" />
             </div>
@@ -297,7 +319,7 @@
           </article>
 
           <!-- GearDrive -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="fullstack">
             <div class="project-thumb">
               <img src="images/Automobile.png" alt="GearDrive Automobile Website" loading="lazy" />
             </div>
@@ -317,7 +339,11 @@
           </article>
 
           <!-- Job Portal System -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="ai-java">
+            <div class="project-banner banner-slate">
+              <i class="fab fa-java"></i>
+              <span>Object-Oriented Java</span>
+            </div>
             <div class="project-body">
               <div class="project-top">
                 <span class="project-cat">Java OOP</span>
@@ -334,7 +360,7 @@
           </article>
 
           <!-- Online Bookstore -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="fullstack">
             <div class="project-thumb">
               <img src="images/Book_Store.jpeg" alt="Online Bookstore System" loading="lazy" />
             </div>
@@ -351,7 +377,7 @@
           </article>
 
           <!-- Smart Waste Management -->
-          <article class="project-card glass-card">
+          <article class="project-card glass-card reveal" data-category="fullstack">
             <div class="project-thumb">
               <img src="images/Waste_management.jpg" alt="Smart Waste Management" loading="lazy" />
             </div>
@@ -496,6 +522,9 @@
               <a href="https://www.linkedin.com/in/dharshanrameshreddy" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
                 <i class="fab fa-linkedin"></i> LinkedIn
               </a>
+              <button type="button" id="copy-email-btn" class="btn btn-sm btn-outline">
+                <i class="fas fa-copy"></i> Copy Email
+              </button>
             </div>
           </div>
 

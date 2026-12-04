@@ -80,4 +80,51 @@
     }
     contactForm.reset();
   });
+
+  // Project category filtering
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(" ");
+        const match = filter === "all" || categories.includes(filter);
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll(".reveal");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  revealEls.forEach((el) => revealObserver.observe(el));
+
+  // Copy email button
+  const copyEmailBtn = document.getElementById("copy-email-btn");
+  copyEmailBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("dharshanrameshreddy@gmail.com");
+      copyEmailBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      setTimeout(() => {
+        copyEmailBtn.innerHTML = '<i class="fas fa-copy"></i> Copy Email';
+      }, 2000);
+    } catch {
+      window.location.href = "mailto:dharshanrameshreddy@gmail.com";
+    }
+  });
 })();
