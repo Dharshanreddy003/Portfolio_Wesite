@@ -127,4 +127,133 @@
       window.location.href = "mailto:dharshanrameshreddy@gmail.com";
     }
   });
+
+  // 3D Tilt Physics for Project Cards & Avatar
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    const tiltCards = document.querySelectorAll(".project-card");
+    tiltCards.forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateY = ((x / rect.width) - 0.5) * 12;
+        const rotateX = ((y / rect.height) - 0.5) * -12;
+
+        card.style.setProperty("--mouse-x", `${(x / rect.width) * 100}%`);
+        card.style.setProperty("--mouse-y", `${(y / rect.height) * 100}%`);
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    const avatarFrame = document.querySelector(".avatar-frame");
+    avatarFrame?.addEventListener("mousemove", (e) => {
+      const rect = avatarFrame.getBoundingClientRect();
+      const rotateY = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+      const rotateX = ((e.clientY - rect.top) / rect.height - 0.5) * -18;
+      avatarFrame.style.animation = "none";
+      avatarFrame.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    avatarFrame?.addEventListener("mouseleave", () => {
+      avatarFrame.style.transform = "";
+      avatarFrame.style.animation = "float3d 5.5s ease-in-out infinite";
+    });
+  }
+
+  // Three.js 3D Hero Canvas
+  const canvas = document.getElementById("hero-3d-canvas");
+  if (canvas && window.THREE && !prefersReducedMotion) {
+    const THREE = window.THREE;
+    const hero = document.getElementById("hero");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      hero.clientWidth / hero.clientHeight,
+      0.1,
+      1000
+    );
+    camera.position.z = 5.5;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(hero.clientWidth, hero.clientHeight);
+
+    // Wireframe Icosahedron
+    const icoGeo = new THREE.IcosahedronGeometry(1.7, 1);
+    const icoMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.24,
+    });
+    const icosahedron = new THREE.Mesh(icoGeo, icoMat);
+    icosahedron.position.set(2.1, 0.1, 0);
+    scene.add(icosahedron);
+
+    // Inner TorusKnot
+    const knotGeo = new THREE.TorusKnotGeometry(0.75, 0.22, 80, 14);
+    const knotMat = new THREE.MeshBasicMaterial({
+      color: 0x818cf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22,
+    });
+    const torusKnot = new THREE.Mesh(knotGeo, knotMat);
+    torusKnot.position.set(2.1, 0.1, 0);
+    scene.add(torusKnot);
+
+    // 3D Particle Starfield
+    const count = 240;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 14;
+      positions[i + 1] = (Math.random() - 0.5) * 8;
+      positions[i + 2] = (Math.random() - 0.5) * 6;
+    }
+    const partGeo = new THREE.BufferGeometry();
+    partGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const partMat = new THREE.PointsMaterial({
+      color: 0x38bdf8,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.65,
+    });
+    const particles = new THREE.Points(partGeo, partMat);
+    scene.add(particles);
+
+    let targetX = 0;
+    let targetY = 0;
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.6;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.4;
+    });
+
+    window.addEventListener("resize", () => {
+      if (!hero) return;
+      camera.aspect = hero.clientWidth / hero.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(hero.clientWidth, hero.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      icosahedron.rotation.y += 0.003;
+      icosahedron.rotation.x += 0.0015;
+      torusKnot.rotation.y -= 0.004;
+      torusKnot.rotation.z += 0.002;
+      particles.rotation.y += 0.0008;
+
+      camera.position.x += (targetX - camera.position.x) * 0.04;
+      camera.position.y += (-targetY - camera.position.y) * 0.04;
+      camera.lookAt(scene.position);
+      renderer.render(scene, camera);
+    }
+    animate();
+  }
 })();
