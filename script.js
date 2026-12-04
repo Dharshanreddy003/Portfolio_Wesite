@@ -64,12 +64,19 @@
 
   sections.forEach((sec) => observer.observe(sec));
 
-  // Contact form feedback
+  // Contact form delivery via mailto
   contactForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = contactForm.elements.name?.value.trim() || "there";
+    const name = contactForm.elements.name?.value.trim() || "";
+    const email = contactForm.elements.email?.value.trim() || "";
+    const message = contactForm.elements.message?.value.trim() || "";
+
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+    window.location.href = `mailto:dharshanrameshreddy@gmail.com?subject=${subject}&body=${body}`;
+
     if (formStatus) {
-      formStatus.textContent = `Thanks, ${name}! Your message has been prepared — feel free to also email dharshanrameshreddy@gmail.com directly.`;
+      formStatus.textContent = `Opening your email client to send this message to dharshanrameshreddy@gmail.com...`;
     }
     contactForm.reset();
   });
