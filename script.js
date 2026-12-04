@@ -207,6 +207,18 @@
     torusKnot.position.set(2.1, 0.1, 0);
     scene.add(torusKnot);
 
+    // Glowing Orbital Ring
+    const ringGeo = new THREE.TorusGeometry(2.35, 0.018, 16, 100);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x22d3ee,
+      transparent: true,
+      opacity: 0.35,
+    });
+    const orbitalRing = new THREE.Mesh(ringGeo, ringMat);
+    orbitalRing.position.set(2.1, 0.1, 0);
+    orbitalRing.rotation.x = Math.PI / 3;
+    scene.add(orbitalRing);
+
     // 3D Particle Starfield
     const count = 240;
     const positions = new Float32Array(count * 3);
@@ -243,17 +255,73 @@
 
     function animate() {
       requestAnimationFrame(animate);
+      const scrollFactor = Math.min(window.scrollY / 600, 1);
       icosahedron.rotation.y += 0.003;
       icosahedron.rotation.x += 0.0015;
       torusKnot.rotation.y -= 0.004;
       torusKnot.rotation.z += 0.002;
+      orbitalRing.rotation.z += 0.004;
+      orbitalRing.rotation.y += 0.002;
       particles.rotation.y += 0.0008;
 
+      camera.position.z = 5.5 - scrollFactor * 1.1;
       camera.position.x += (targetX - camera.position.x) * 0.04;
       camera.position.y += (-targetY - camera.position.y) * 0.04;
       camera.lookAt(scene.position);
       renderer.render(scene, camera);
     }
     animate();
+  }
+
+  // Scroll Progress Bar
+  const scrollProgress = document.getElementById("scroll-progress");
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollProgress) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    },
+    { passive: true }
+  );
+
+  // Hero Role Typewriter
+  const typedRole = document.getElementById("typed-role");
+  if (typedRole && !prefersReducedMotion) {
+    const roles = [
+      "Full-Stack Software Developer",
+      "Next.js & TypeScript Architect",
+      "Node.js & PostgreSQL Engineer",
+      "AI & Cloud Systems Builder",
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = true;
+
+    function tickTypewriter() {
+      const current = roles[roleIdx];
+      if (deleting) {
+        charIdx--;
+        typedRole.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(tickTypewriter, 350);
+          return;
+        }
+        setTimeout(tickTypewriter, 35);
+      } else {
+        charIdx++;
+        typedRole.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          deleting = true;
+          setTimeout(tickTypewriter, 1900);
+          return;
+        }
+        setTimeout(tickTypewriter, 60);
+      }
+    }
+    setTimeout(tickTypewriter, 1800);
   }
 })();
