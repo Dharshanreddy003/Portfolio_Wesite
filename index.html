@@ -1,189 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio - Dharshan R</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dharshan Reddy — Software Developer</title>
+  <meta name="description" content="Software Developer portfolio of Dharshan Reddy — Full-Stack Web, Java, Python, Cloud & AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="header">
-    <div class="container header-container">
-      <h1 class="logo">Dharshan Portfolio</h1>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
-          <li><a href="#internship"><i class="fas fa-briefcase"></i> Internship</a></li>
-          <li><a href="#skills"><i class="fas fa-code"></i> Skills</a></li>
-          <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
-          <li><a href="#projects"><i class="fas fa-project-diagram"></i> Projects</a></li>
-          <li><a href="#certificates"><i class="fas fa-award"></i> Certificates</a></li>
-          <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-        </ul>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">&lt;DR/&gt;</span>
+        <span class="brand-name">Dharshan Reddy</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <a href="Resume/Dharshan Ramesh Reddy - Resume(pdf).pdf" class="btn btn-sm btn-primary" target="_blank" rel="noopener">
+          <i class="fas fa-file-arrow-down"></i> Resume
+        </a>
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="status-pill">
+            <span class="pulse-dot"></span> Open to Software Developer Roles
+          </span>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Dharshan Reddy</span>
+          </h1>
+          <p class="hero-subtitle">
+            Software Developer &middot; Full-Stack Web, Java &amp; AI/Cloud Systems
+          </p>
+          <p class="hero-desc">
+            I build scalable web applications, object-oriented backend services, and AI-enabled cloud tools that solve real-world problems cleanly and reliably.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fas fa-layer-group"></i> View Projects
+            </a>
+            <a href="Resume/Dharshan Ramesh Reddy - Resume(pdf).pdf" class="btn btn-outline" target="_blank" rel="noopener">
+              <i class="fas fa-file-pdf"></i> Download Resume
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/Dharshanreddy003" target="_blank" rel="noopener" aria-label="GitHub">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/dharshanrameshreddy" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="mailto:dharshanrameshreddy@gmail.com" aria-label="Email">
+              <i class="fas fa-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame">
+            <img src="images/Dharshan R(image).jpg" alt="Dharshan Reddy" class="avatar-img" />
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-val">22+</span>
+              <span class="metric-lbl">GitHub Repos</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">8.5</span>
+              <span class="metric-lbl">CGPA (B.E. CSE)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- About Section -->
-    <section id="about" class="section card">
-      <h2><i class="fas fa-user-circle accent"></i> About Me</h2>
-      <div class="about-profile">
-        <img src="images/Dharshan R(image).jpg" alt="Profile Image" class="profile-img">
-        <p>
-          I’m <strong>Dharshan R</strong>, a third-year Computer Science Engineering student at Hindusthan College of Engineering and Technology.  
-          Passionate about full-stack web development and problem-solving, I’ve built responsive web applications using modern technologies.  
-          I continuously learn emerging trends to create innovative, efficient, and user-friendly digital solutions.
-        </p>
-      </div>
-      <a href="Resume/Dharshan Ramesh Reddy - Resume(pdf).pdf" class="btn" target="_blank">Download Resume PDF</a>
-    </section>
-
-    <!-- Internship -->
-    <section id="internship" class="section card internship-section">
-      <h2><i class="fas fa-briefcase accent"></i> Internship Experience</h2>
-      <div class="internship-profile">
-        <img src="images/intern.jpg" alt="Internship Image" class="section-img">
-        <div>
-          <h3>Web Development Intern</h3>
-          <p>CodeBind Technologies | July 2024</p>
-          <ul>
-            <li>Developed responsive and user-friendly web pages using HTML, CSS, and JavaScript.</li>
-            <li>Worked on backend integration using PHP and MySQL for dynamic data handling.</li>
-            <li>Collaborated with a development team to deliver complete web-based solutions.</li>
-            <li>Gained hands-on experience in full-stack development and web deployment.</li>
-          </ul>
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">01 / About</span>
+          <h2>Engineering Focus</h2>
+        </div>
+        <div class="about-grid">
+          <div class="glass-card">
+            <h3>Who I Am</h3>
+            <p>
+              I’m <strong>Dharshan R</strong>, a Computer Science Engineering undergraduate at <strong>Hindusthan College of Engineering and Technology</strong> (Expected 2026) focused on full-stack software engineering, backend architecture, and practical AI/cloud applications.
+            </p>
+            <p>
+              Whether designing modular Java OOP systems, building React + Node/Flask full-stack apps, or analyzing large datasets in Python, I prioritize clean architecture, maintainable code, and responsive user interfaces.
+            </p>
+          </div>
+          <div class="glass-card highlights-card">
+            <h3>Core Competencies</h3>
+            <ul class="check-list">
+              <li><i class="fas fa-check"></i> Full-Stack Web Development (React, Node.js, Flask, PHP)</li>
+              <li><i class="fas fa-check"></i> Object-Oriented Systems &amp; CLI/GUI Apps in Java</li>
+              <li><i class="fas fa-check"></i> Database Design (MongoDB, MySQL, SQLAlchemy)</li>
+              <li><i class="fas fa-check"></i> AI Summarization, Data Analysis &amp; CI/CD (Jenkins)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="section card">
-      <h2><i class="fas fa-code accent"></i> Skills</h2>
-      <div class="skills-list">
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="skill-icon" alt="HTML" /> HTML
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="skill-icon" alt="CSS" /> CSS
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="skill-icon" alt="JS" /> JavaScript
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" class="skill-icon" alt="PHP" /> PHP
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="skill-icon" alt="MySQL" /> MySQL
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="skill-icon" alt="Java" /> Java
-        </span>
-        <span class="skill-tag">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="skill-icon" alt="Python" /> Python
-        </span>
-      </div>
-    </section>
+    <!-- Experience Section -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">02 / Experience</span>
+          <h2>Internships &amp; Programs</h2>
+        </div>
 
-    <!-- Education -->
-    <section id="education" class="section card">
-      <h2><i class="fas fa-graduation-cap accent"></i> Education</h2>
-      <div class="education-item">
-        <img src="images/clg.jpeg" alt="College" class="section-img">
-        <div>
-          <h3>B.E. Computer Science and Engineering</h3>
-          <p>Hindusthan College of Engineering and Technology, Coimbatore</p>
-          <p>CGPA: 8.5 / 10 (Expected 2026)</p>
-        </div>
-      </div>
-      <div class="education-item">
-        <img src="images/School.jpg" alt="School" class="section-img">
-        <div>
-          <h3>HSC (2022)</h3>
-          <p>Yogi Vemana Matric Hr. Sec. School, Hosur</p>
-          <p>Percentage: 86%</p>
-        </div>
-      </div>
-      <div class="education-item">
-        <img src="images/School.jpg" alt="School" class="section-img">
-        <div>
-          <h3>SSLC (2020)</h3>
-          <p>Yogi Vemana Matric Hr. Sec. School, Tiruvannamalai</p>
-          <p>Percentage: 86%</p>
-        </div>
-      </div>
-    </section>
+        <div class="timeline">
+          <article class="timeline-item glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3>Web Development Intern</h3>
+                <p class="company">CodeBind Technologies</p>
+              </div>
+              <span class="date-badge">July 2024</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Developed responsive, user-friendly web interfaces using HTML5, CSS3, and JavaScript.</li>
+              <li>Integrated PHP and MySQL backends for dynamic data handling and persistence.</li>
+              <li>Collaborated with the engineering team to deliver and deploy end-to-end web solutions.</li>
+            </ul>
+          </article>
 
-    <!-- Projects -->
-    <section id="projects" class="section card">
-      <h2><i class="fas fa-project-diagram accent"></i> Projects</h2>
-      <div class="project-card">
-        <img src="images/Book_Store.jpeg" alt="Bookstore Project" class="section-img">
-        <div>
-          <h3>Online Bookstore Management System</h3>
-          <p>Developed a web-based bookstore for managing books, customers, and orders using HTML, CSS, PHP, and MySQL.</p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="images/Waste_management.jpg" alt="Waste Management" class="section-img">
-        <div>
-          <h3>Smart Waste Management System</h3>
-          <p>A system encouraging waste segregation and recycling, rewarding users for proper disposal with redeemable tokens.</p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="images/Inventory.png" alt="Inventory" class="section-img">
-        <div>
-          <h3>Inventory Management System</h3>
-          <p>Cloud-based system automating stock updates from purchase bills using MongoDB and modern web tech stack.</p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="images/Automobile.png" alt="Automobile Website" class="section-img">
-        <div>
-          <h3>Automobile Parts and Service Website</h3>
-          <p>Comprehensive platform for automobile parts and services like washing, painting, and modification.</p>
+          <article class="timeline-item glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3>Java Developer Intern</h3>
+                <p class="company">Elevate Labs</p>
+              </div>
+              <span class="date-badge">2025</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Built a 6-project Java engineering suite culminating in a role-based <strong>Job Portal System</strong> and a <strong>Swing GUI To-Do App</strong>.</li>
+              <li>Applied OOP principles, File I/O persistence, and modular CRUD architectures.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item glass-card">
+            <div class="timeline-header">
+              <div>
+                <h3>AI, Cloud &amp; Data Analytics Programs</h3>
+                <p class="company">AICTE IBM SkillBuild &amp; VOIS</p>
+              </div>
+              <span class="date-badge">2025</span>
+            </div>
+            <ul class="bullet-list">
+              <li>Engineered <strong>TruthLensAI</strong>, a Streamlit + LLM fake news detector with PDF report generation.</li>
+              <li>Conducted exploratory data analysis on Netflix content trends and Airbnb booking datasets.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Certificates -->
-    <section id="certificates" class="section card">
-      <h2><i class="fas fa-award accent"></i> Certificates</h2>
-      <ul class="cert-list">
-        <li><i class="fas fa-check-circle tick"></i> Web Development - CodeBind Technologies</li>
-        <li><i class="fas fa-check-circle tick"></i> Cybersecurity & Privacy - NPTEL</li>
-        <li><i class="fas fa-check-circle tick"></i> Python for Everybody - Coursera</li>
-        <li><i class="fas fa-check-circle tick"></i> Java Programming - Udemy</li>
-        <li><i class="fas fa-check-circle tick"></i> Data Structures & Algorithms - HackerRank</li>
-      </ul>
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">03 / Projects</span>
+          <h2>Selected Engineering Work</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- TruthLensAI -->
+          <article class="project-card glass-card">
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">AI &amp; Cloud</span>
+                <a href="https://github.com/Dharshanreddy003/TruthLensAI" target="_blank" rel="noopener" aria-label="TruthLensAI GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+              <h3>TruthLensAI — Fake News Detector</h3>
+              <p>Streamlit web app that extracts news articles via URL or text, evaluates credibility with AI scoring, and exports PDF reports.</p>
+              <div class="tech-pills">
+                <span>Python</span><span>Streamlit</span><span>Gemini/OpenAI</span><span>FPDF</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Inventory Management -->
+          <article class="project-card glass-card">
+            <div class="project-thumb">
+              <img src="images/Inventory.png" alt="Inventory Management System" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">Full-Stack Web</span>
+                <div class="project-links">
+                  <a href="https://inventory-management-omega-three.vercel.app" target="_blank" rel="noopener" title="Live Demo">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a href="https://github.com/Dharshanreddy003/Cloud-Inventory" target="_blank" rel="noopener" title="GitHub">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3>Cloud Inventory Management</h3>
+              <p>Cloud-based inventory tracking platform built with React, Express, and MongoDB for automated stock updates.</p>
+              <div class="tech-pills">
+                <span>React</span><span>Express</span><span>MongoDB</span><span>Vercel</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- GearDrive -->
+          <article class="project-card glass-card">
+            <div class="project-thumb">
+              <img src="images/Automobile.png" alt="GearDrive Automobile Website" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">Full-Stack Web</span>
+                <a href="https://github.com/Dharshanreddy003/GearDrive-Automobile-Spare-Parts-Service-Website" target="_blank" rel="noopener" aria-label="GearDrive GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+              <h3>GearDrive — Auto Parts &amp; Service</h3>
+              <p>Full-stack platform for automobile spare parts and service bookings (washing, painting, modification) using React, Flask &amp; MySQL.</p>
+              <div class="tech-pills">
+                <span>React</span><span>Flask</span><span>MySQL</span><span>SQLAlchemy</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Job Portal System -->
+          <article class="project-card glass-card">
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">Java OOP</span>
+                <a href="https://github.com/Dharshanreddy003/Elevate-Labs-Final-Project---Job-Portal-System" target="_blank" rel="noopener" aria-label="Job Portal GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+              <h3>Job Portal System</h3>
+              <p>Role-based Java application supporting Employer and Applicant workflows for posting openings and submitting job applications.</p>
+              <div class="tech-pills">
+                <span>Java</span><span>OOP</span><span>CLI</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Online Bookstore -->
+          <article class="project-card glass-card">
+            <div class="project-thumb">
+              <img src="images/Book_Store.jpeg" alt="Online Bookstore System" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">Web App</span>
+              </div>
+              <h3>Online Bookstore System</h3>
+              <p>Dynamic web storefront for managing book catalogs, customer accounts, and order processing with PHP and MySQL.</p>
+              <div class="tech-pills">
+                <span>HTML5</span><span>CSS3</span><span>PHP</span><span>MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Smart Waste Management -->
+          <article class="project-card glass-card">
+            <div class="project-thumb">
+              <img src="images/Waste_management.jpg" alt="Smart Waste Management" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-cat">Civic Tech</span>
+              </div>
+              <h3>Smart Waste Management</h3>
+              <p>Incentivized waste segregation and recycling platform rewarding verified disposal with redeemable tokens.</p>
+              <div class="tech-pills">
+                <span>Web</span><span>Sustainability</span><span>UI/UX</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section card">
-      <h2><i class="fas fa-envelope accent"></i> Contact</h2>
-      <p><i class="fas fa-envelope"></i> Email: <a href="mailto:dharshanrameshreddy@gmail.com">dharshanrameshreddy@gmail.com</a></p>
-      <p><i class="fas fa-phone"></i> Phone: +91 9962775630</p>
-      <p><i class="fas fa-map-marker-alt"></i> Location: Coimbatore, Tamil Nadu</p>
-      <p>
-        <i class="fab fa-linkedin"></i> 
-        <a href="https://www.linkedin.com/in/dharshanrameshreddy" target="_blank">LinkedIn</a> | 
-        <i class="fab fa-github"></i> 
-        <a href="https://github.com/Dharshanreddy003" target="_blank">GitHub</a>
-      </p>
+    <!-- Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / Skills</span>
+          <h2>Technical Stack</h2>
+        </div>
 
-      <form id="contact-form" class="contact-form">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
-        <button type="submit" class="btn btn-submit">Send</button>
-      </form>
+        <div class="skills-grid">
+          <div class="glass-card skill-group">
+            <h3><i class="fas fa-terminal"></i> Languages</h3>
+            <div class="skill-chips">
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" /> Java</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" /> Python</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" /> JavaScript</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" /> HTML5</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" /> CSS3</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" /> PHP</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-group">
+            <h3><i class="fas fa-server"></i> Frameworks &amp; Databases</h3>
+            <div class="skill-chips">
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" /> React</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" /> Node.js</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" alt="" /> Flask</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="" /> MongoDB</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" /> MySQL</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-group">
+            <h3><i class="fas fa-gears"></i> Tools &amp; Analytics</h3>
+            <div class="skill-chips">
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" /> Git</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" /> GitHub</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="" /> Jenkins</span>
+              <span class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" alt="" /> Jupyter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">05 / Credentials</span>
+          <h2>Education &amp; Certifications</h2>
+        </div>
+
+        <div class="cred-grid">
+          <div class="glass-card">
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div class="edu-list">
+              <div class="edu-row">
+                <img src="images/clg.jpeg" alt="Hindusthan College of Engineering and Technology" class="edu-thumb" />
+                <div>
+                  <h4>B.E. Computer Science &amp; Engineering</h4>
+                  <p>Hindusthan College of Engineering and Technology, Coimbatore</p>
+                  <span class="meta">CGPA: 8.5 / 10 &middot; Expected 2026</span>
+                </div>
+              </div>
+              <div class="edu-row">
+                <img src="images/School.jpg" alt="Yogi Vemana School" class="edu-thumb" />
+                <div>
+                  <h4>HSC (2022) &amp; SSLC (2020)</h4>
+                  <p>Yogi Vemana Matric Hr. Sec. School</p>
+                  <span class="meta">86% in HSC &amp; 86% in SSLC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3><i class="fas fa-award"></i> Certifications</h3>
+            <ul class="cert-list">
+              <li><i class="fas fa-circle-check"></i> Web Development — CodeBind Technologies</li>
+              <li><i class="fas fa-circle-check"></i> Cybersecurity &amp; Privacy — NPTEL</li>
+              <li><i class="fas fa-circle-check"></i> Python for Everybody — Coursera</li>
+              <li><i class="fas fa-circle-check"></i> Java Programming — Udemy</li>
+              <li><i class="fas fa-circle-check"></i> Data Structures &amp; Algorithms — HackerRank</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">06 / Contact</span>
+          <h2>Get In Touch</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info">
+            <h3>Let’s Connect</h3>
+            <p>Interested in collaborating or hiring for a Software Developer role? Reach out directly or send a message.</p>
+            <div class="contact-items">
+              <a href="mailto:dharshanrameshreddy@gmail.com" class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>dharshanrameshreddy@gmail.com</span>
+              </a>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+91 9962775630</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <span>Coimbatore, Tamil Nadu, India</span>
+              </div>
+            </div>
+            <div class="contact-socials">
+              <a href="https://github.com/Dharshanreddy003" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/dharshanrameshreddy" target="_blank" rel="noopener" class="btn btn-sm btn-outline">
+                <i class="fab fa-linkedin"></i> LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="glass-card contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" type="text" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+            <p id="form-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2025 Dharshan R | All Rights Reserved</p>
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Dharshan Reddy. Built with clean HTML, CSS &amp; JavaScript.</p>
+      <a href="#hero" class="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+    </div>
   </footer>
 
   <script src="script.js"></script>
